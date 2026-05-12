@@ -1,0 +1,128 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    { "title": "🏠 Storj Master", "type": "link", "url": "/d/storj-multi-node", "icon": "external link", "tags": [] },
+    { "title": "🛰️ AIOZ", "type": "link", "url": "/d/aioz-monitor", "icon": "external link", "tags": [] },
+    { "title": "📺 Theta", "type": "link", "url": "/d/theta-monitor", "icon": "external link", "tags": [] },
+    { "title": "Network3 Cloud-Dashboard (Earnings)", "type": "link", "url": "https://network3.io", "icon": "external link", "targetBlank": true, "tags": [] }
+  ],
+  "tags": ["network3"],
+  "title": "Network3 Edge Node Monitor",
+  "uid": "network3-monitor",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": { "refresh_intervals": ["10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"], "time_options": ["15m", "1h", "6h", "12h", "24h", "2d", "7d", "30d"] },
+  "timezone": "browser",
+  "style": "dark",
+  "templating": { "list": [] },
+  "panels": [
+    { "type": "stat", "title": "", "id": 999, "gridPos": { "h": 2, "w": 24, "x": 0, "y": 0 },
+      "description": "Status der Network3 Edge Node App. Earnings sind nur online auf network3.io sichtbar — keine lokale API verfügbar.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "network3_process_running", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "thresholds" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] },
+        "mappings": [{ "type": "value", "options": {
+          "0": { "text": "🔴 Network3 NICHT GESTARTET", "color": "red" },
+          "1": { "text": "🟢 Network3 läuft", "color": "#00d4aa" }
+        } }],
+        "unit": "none"
+      } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+
+    { "type": "row", "title": "🟢 Status", "id": 1000, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 2 }, "collapsed": false, "panels": [] },
+
+    { "type": "stat", "title": "Prozess", "id": 1, "gridPos": { "h": 4, "w": 6, "x": 0, "y": 3 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "network3_process_running", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "STOPPED", "color": "red" }, "1": { "text": "RUNNING", "color": "#00d4aa" } } }] } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    { "type": "stat", "title": "Instanzen", "id": 2, "gridPos": { "h": 4, "w": 6, "x": 6, "y": 3 },
+      "description": "Anzahl network3.exe-Prozesse. Normal sind 2-3 (Main + Helper-Prozesse).",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "network3_process_count", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 1 }, { "color": "#00d4aa", "value": 2 }] }, "unit": "none", "decimals": 0 } },
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+    { "type": "stat", "title": "Port 8080", "id": 3, "gridPos": { "h": 4, "w": 6, "x": 12, "y": 3 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "network3_port_8080_listening", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "ZU", "color": "red" }, "1": { "text": "OFFEN", "color": "#00d4aa" } } }] } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    { "type": "stat", "title": "Port 8081", "id": 4, "gridPos": { "h": 4, "w": 6, "x": 18, "y": 3 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "network3_port_8081_listening", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "ZU", "color": "red" }, "1": { "text": "OFFEN", "color": "#00d4aa" } } }] } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+
+    { "type": "row", "title": "💰 N3-Token-Preis", "id": 1001, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 7 }, "collapsed": false, "panels": [] },
+
+    { "type": "stat", "title": "Preis USD", "id": 10, "gridPos": { "h": 5, "w": 6, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "n3_token_price_usd", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#f7c948" }, "unit": "currencyUSD", "decimals": 8 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "Preis EUR", "id": 11, "gridPos": { "h": 5, "w": 6, "x": 6, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "n3_token_price_eur", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#f7c948" }, "unit": "currencyEUR", "decimals": 8 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "24h Change (USD)", "id": 12, "gridPos": { "h": 5, "w": 6, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "n3_token_price_24h_change_percent{currency=\"usd\"}", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 0 }] }, "unit": "percent", "decimals": 2 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "1.000 N3 wert", "id": 13, "gridPos": { "h": 5, "w": 6, "x": 18, "y": 8 },
+      "description": "Hilfsrechnung: was 1000 N3-Token aktuell in USD wert wären (Token-Preis ist sehr klein).",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "n3_token_price_usd * 1000", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#a259ff" }, "unit": "currencyUSD", "decimals": 4 } },
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+
+    { "type": "row", "title": "📈 Verläufe", "id": 1002, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 13 }, "collapsed": false, "panels": [] },
+
+    { "type": "timeseries", "title": "Node-Uptime (Process + Ports)", "id": 20, "gridPos": { "h": 7, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [
+        { "expr": "network3_process_running", "refId": "A", "legendFormat": "Prozess" },
+        { "expr": "network3_port_8080_listening", "refId": "B", "legendFormat": "Port 8080" },
+        { "expr": "network3_port_8081_listening", "refId": "C", "legendFormat": "Port 8081" }
+      ],
+      "fieldConfig": { "defaults": { "min": 0, "max": 1, "unit": "none", "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 25, "gradientMode": "opacity", "lineInterpolation": "stepAfter", "showPoints": "never" } } },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean"] }, "tooltip": { "mode": "multi" } }
+    },
+    { "type": "timeseries", "title": "N3-Preis-Verlauf", "id": 21, "gridPos": { "h": 7, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [
+        { "expr": "n3_token_price_usd", "refId": "A", "legendFormat": "USD" },
+        { "expr": "n3_token_price_eur", "refId": "B", "legendFormat": "EUR" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 8, "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 20, "gradientMode": "opacity", "lineInterpolation": "smooth", "showPoints": "never" } },
+        "overrides": [{ "matcher": { "id": "byName", "options": "EUR" }, "properties": [{ "id": "unit", "value": "currencyEUR" }] }] },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "min", "max", "mean"] }, "tooltip": { "mode": "multi" } }
+    },
+
+    { "type": "row", "title": "ℹ️ Hinweis", "id": 1003, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 21 }, "collapsed": false, "panels": [] },
+
+    { "type": "text", "title": "Earnings & Detail-Stats", "id": 30, "gridPos": { "h": 5, "w": 24, "x": 0, "y": 22 },
+      "options": {
+        "mode": "markdown",
+        "content": "**Earnings/Points sind nur in der Network3-Cloud-Konsole sichtbar — die App spricht über einen WireGuard-Tunnel mit dem Backend, kein lokales REST-API.**\n\n👉 **[https://network3.io](https://network3.io)** — dort einloggen für deine N3-Earnings, Uptime-History, Referral-Stats, Wallet-Adresse usw.\n\n**Was dieses Dashboard für dich macht:**\n- Sofort sehen ob die Edge-Node-App auf deinem PC noch läuft\n- Discord-Alert sollte der Prozess crashen (kann per Alertmanager-Rule eingerichtet werden)\n- N3-Token-Preis im Auge behalten zum Cashout-Timing\n\nFalls Network3 in einer späteren Version eine lokale API freigibt, wird der Exporter erweitert."
+      }
+    }
+  ]
+}
